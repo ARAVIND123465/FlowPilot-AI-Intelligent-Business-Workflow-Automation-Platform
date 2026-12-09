@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  /* Typography */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Dark Navy Tokens (Auth Brand Panel & High-Contrast Accents) */
+  --color-navy-950: #070d19;
+  --color-navy-900: #0b1324;
+  --color-navy-800: #131e36;
+  --color-navy-700: #1d2b49;
+  --color-navy-600: #293b61;
+
+  /* Exact Studio Violet / Lilac Enterprise Accent Ramp */
+  --color-brand-50: #f6f3ff;
+  --color-brand-100: #ede7fe;
+  --color-brand-200: #ddd1fe;
+  --color-brand-300: #c4b0fd;
+  --color-brand-400: #a78bfa;
+  --color-brand-500: #8b5cf6;
+  --color-brand-600: #7c3aed;
+  --color-brand-700: #6d28d9;
+  --color-brand-800: #5b21b6;
+  --color-brand-900: #4c1d95;
+
+  --color-accent-blue: #2563eb;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+}
+
+.bg-navy-grid {
+  background-color: #0b1324;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Pearlescent off-white to orchid-lilac hero wash matching the reference dashboard */
+.bg-hero-lavender {
+  background-color: #f6f5fa;
+  background-image:
+    radial-gradient(circle at 82% 28%, rgba(216, 180, 248, 0.72) 0%, rgba(232, 208, 252, 0.42) 34%, transparent 66%),
+    radial-gradient(circle at 60% 10%, rgba(226, 213, 250, 0.55) 0%, transparent 55%),
+    linear-gradient(125deg, #f8f8fb 0%, #f5f2fb 48%, #eadcf8 100%);
+}
