@@ -8,10 +8,10 @@ from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 class Settings(BaseSettings):
     """Application settings loaded from environment variables."""
 
-    APP_NAME: str = "AIPAW API"
+    APP_NAME: str = "FlowPilot AI API"
     APP_VERSION: str = "0.1.0"
     APP_DESCRIPTION: str = (
-        "Backend API for AIPAW — AI-Powered Automation Workflow Platform."
+        "Backend API for FlowPilot AI — Intelligent Business Workflow Automation Platform."
     )
     ENVIRONMENT: str = "development"
     DEBUG: bool = True

@@ -291,7 +291,7 @@ export function GeneralSettingsTab() {
               rows={3}
               value={draft.description}
               onChange={(e) => updateField('description', e.target.value)}
-              placeholder="Describe how your organization uses AIPAW automation workflows..."
+              placeholder="Describe how your organization uses FlowPilot AI automation workflows..."
               className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-500/15"
             />
             <p className="text-xs text-slate-500">

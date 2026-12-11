@@ -144,7 +144,7 @@ export function Sidebar({
         >
           {isCollapsed ? (
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-white font-semibold text-xs shadow-xs">
-              A
+              FP
             </div>
           ) : (
             <BrandLogo variant="light" size="sm" />

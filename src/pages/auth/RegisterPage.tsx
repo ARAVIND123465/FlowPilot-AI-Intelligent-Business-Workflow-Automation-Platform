@@ -42,7 +42,7 @@ function getWorkspaceSlug(companyName: string): string {
 }
 
 /**
- * AIPAW enterprise SaaS registration page reusing LoginPage's AuthLayout,
+ * FlowPilot AI enterprise SaaS registration page reusing LoginPage's AuthLayout,
  * clean white card system, dark navy typography, and frontend-only validation.
  */
 export function RegisterPage() {
@@ -148,7 +148,7 @@ export function RegisterPage() {
     window.setTimeout(() => {
       setIsSubmitting(false)
 
-      if (values.email.trim().toLowerCase() === 'taken@aipaw.io') {
+      if (values.email.trim().toLowerCase() === 'taken@flowpilot.ai') {
         setSubmitError(
           'An account with this business email already exists. Please sign in instead.',
         )
@@ -196,7 +196,7 @@ export function RegisterPage() {
               <Alert variant="success" title="Provisioning complete (Demo)">
                 Account registered for <strong>{values.email.trim()}</strong> at{' '}
                 <span className="font-mono text-xs">
-                  app.aipaw.io/{workspaceSlug}
+                  app.flowpilot.ai/{workspaceSlug}
                 </span>
                 .
               </Alert>
@@ -279,7 +279,7 @@ export function RegisterPage() {
                   value={values.companyName}
                   onChange={(e) => updateField('companyName', e.target.value)}
                   error={errors.companyName}
-                  hint={`Workspace URL: app.aipaw.io/${workspaceSlug}`}
+                  hint={`Workspace URL: app.flowpilot.ai/${workspaceSlug}`}
                   leftIcon={<Building2 className="h-4 w-4" aria-hidden="true" />}
                   required
                 />
@@ -378,7 +378,7 @@ export function RegisterPage() {
                 <div className="space-y-1 pt-0.5">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <Checkbox
-                      label="I agree to the AIPAW Enterprise Terms"
+                      label="I agree to the FlowPilot AI Enterprise Terms"
                       checked={values.acceptTerms}
                       onChange={(e) => updateField('acceptTerms', e.target.checked)}
                     />
@@ -428,7 +428,7 @@ export function RegisterPage() {
       </Card>
 
       <p className="mt-6 text-center text-sm text-slate-600">
-        Already have an AIPAW workspace?{' '}
+        Already have a FlowPilot AI workspace?{' '}
         <Link
           to="/login"
           className="font-semibold text-navy-900 underline decoration-brand-300 underline-offset-4 hover:text-brand-600 transition-colors"
@@ -441,7 +441,7 @@ export function RegisterPage() {
       <Modal
         isOpen={isTermsOpen}
         onClose={() => setIsTermsOpen(false)}
-        title="AIPAW Enterprise Terms Summary"
+        title="FlowPilot AI Enterprise Terms Summary"
         description="Key data handling and workspace governance commitments."
         footer={
           <Button
@@ -456,7 +456,7 @@ export function RegisterPage() {
       >
         <div className="space-y-3 text-sm text-slate-600 leading-relaxed">
           <p>
-            <strong className="text-navy-900">Tenant Isolation:</strong> Each AIPAW
+            <strong className="text-navy-900">Tenant Isolation:</strong> Each FlowPilot AI
             organization operates in a logically isolated workspace with
             role-based access control.
           </p>

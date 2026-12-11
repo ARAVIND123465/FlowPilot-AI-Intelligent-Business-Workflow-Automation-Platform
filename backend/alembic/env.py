@@ -21,7 +21,7 @@ def get_database_url(allow_offline_fallback: bool = False) -> str:
     if database_url:
         return database_url
     if allow_offline_fallback:
-        return "postgresql+psycopg://localhost:5432/aipaw_db"
+        return "postgresql+psycopg://localhost:5432/flowpilot_db"
     raise RuntimeError(
         "DATABASE_URL is not configured. Set it in backend/.env or your environment before running online migrations."
     )

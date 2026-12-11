@@ -9,7 +9,7 @@ interface BrandLogoProps {
 }
 
 /**
- * AIPAW brand mark and wordmark designed for both light and dark surfaces.
+ * FlowPilot AI brand mark and wordmark designed for both light and dark surfaces.
  */
 export function BrandLogo({
   variant = 'light',
@@ -63,12 +63,12 @@ export function BrandLogo({
         <div className="flex items-center gap-1.5">
           <span
             className={cn(
-              'font-semibold tracking-tight',
+              'font-semibold tracking-tight whitespace-nowrap',
               textSizes[size],
               isDark ? 'text-white' : 'text-navy-900',
             )}
           >
-            AIPAW
+            FlowPilot AI
           </span>
           {showBadge && (
             <span
@@ -90,7 +90,7 @@ export function BrandLogo({
               isDark ? 'text-slate-400' : 'text-slate-500',
             )}
           >
-            Intelligent Automation for Modern Businesses.
+            Intelligent Business Workflow Automation Platform.
           </span>
         )}
       </div>

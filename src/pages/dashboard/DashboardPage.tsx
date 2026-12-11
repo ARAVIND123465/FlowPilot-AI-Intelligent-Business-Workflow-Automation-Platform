@@ -18,6 +18,7 @@ import { SnapshotCard } from '../../components/dashboard/SnapshotCard'
 import { HeroStars } from '../../components/dashboard/HeroStars'
 import { ExecutionAnalyticsPanel } from '../../components/dashboard/ExecutionAnalyticsPanel'
 import { ActivityLogPanel } from '../../components/dashboard/ActivityLogPanel'
+import { SystemConnectionStatus } from '../../components/system/SystemConnectionStatus'
 import { Badge, type BadgeVariant } from '../../components/ui/Badge'
 import { Button } from '../../components/ui/Button'
 import { Modal } from '../../components/ui/Modal'
@@ -501,10 +502,11 @@ export function DashboardPage() {
         </section>
       </div>
 
-      {/* Right Rail: Execution Analytics + Activity Log */}
+      {/* Right Rail: Execution Analytics + Activity Log + Live System Connection */}
       <aside className="xl:col-span-4 space-y-5 min-w-0">
         <ExecutionAnalyticsPanel />
         <ActivityLogPanel />
+        <SystemConnectionStatus />
       </aside>
 
       {/* Draft Workflow Preview Modal (from Hero Prompt) */}

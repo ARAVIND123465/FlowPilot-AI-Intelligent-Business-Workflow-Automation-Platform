@@ -410,7 +410,7 @@ export function TopNav({ onOpenMobileMenu }: TopNavProps) {
       <Modal
         isOpen={isInsightOpen}
         onClose={() => setIsInsightOpen(false)}
-        title="AIPAW Operational Summary"
+        title="FlowPilot AI Operational Summary"
         description={`Snapshot insights for ${activeWorkspace.name} (${activeWorkspace.region}).`}
         size="md"
         footer={

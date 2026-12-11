@@ -1,6 +1,6 @@
-# AIPAW Backend (FastAPI + PostgreSQL)
+# FlowPilot AI Backend (FastAPI + PostgreSQL)
 
-FastAPI backend foundation for **AIPAW — AI-Powered Automation Workflow Platform**, configured with SQLAlchemy 2.x, `psycopg` v3, and Alembic migrations.
+FastAPI backend foundation for **FlowPilot AI — Intelligent Business Workflow Automation Platform**, configured with SQLAlchemy 2.x, `psycopg` v3, and Alembic migrations.
 
 ---
 
@@ -50,21 +50,21 @@ backend/
 ```bash
 brew install postgresql@16
 brew services start postgresql@16
-createdb aipaw_db
+createdb flowpilot_db
 ```
 
 ### Option B: Docker
 ```bash
-docker run --name aipaw-postgres \
+docker run --name flowpilot-postgres \
   -e POSTGRES_USER=postgres \
   -e POSTGRES_PASSWORD=postgres \
-  -e POSTGRES_DB=aipaw_db \
+  -e POSTGRES_DB=flowpilot_db \
   -p 5432:5432 -d postgres:16
 ```
 
 If creating the database manually via `psql`:
 ```sql
-CREATE DATABASE aipaw_db;
+CREATE DATABASE flowpilot_db;
 ```
 
 ---
@@ -81,7 +81,7 @@ cp .env.example .env
 
 Edit `backend/.env` and set `DATABASE_URL` with your local PostgreSQL credentials:
 ```env
-DATABASE_URL=postgresql+psycopg://postgres:YOUR_PASSWORD@localhost:5432/aipaw_db
+DATABASE_URL=postgresql+psycopg://postgres:YOUR_PASSWORD@localhost:5432/flowpilot_db
 ```
 
 > Never commit `backend/.env` to version control. `.gitignore` excludes `.env`, `.venv/`, and `__pycache__/`.

@@ -41,7 +41,7 @@ export const INITIAL_COMPANY_PROFILE: CompanyProfileData = {
   industry: 'Logistics & Supply Chain',
   website: 'https://acme-ops.com',
   description:
-    'Automated revenue reconciliation, vendor onboarding, and cross-regional fulfillment workflows powered by AIPAW.',
+    'Automated revenue reconciliation, vendor onboarding, and cross-regional fulfillment workflows powered by FlowPilot AI.',
   logoDataUrl: null,
   logoFileName: null,
 }

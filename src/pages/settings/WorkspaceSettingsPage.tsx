@@ -6,6 +6,7 @@ import { GeneralSettingsTab } from '../../components/settings/GeneralSettingsTab
 import { WorkspaceDetailsTab } from '../../components/settings/WorkspaceDetailsTab'
 import { TeamMembersTab } from '../../components/settings/TeamMembersTab'
 import { PreferencesTab } from '../../components/settings/PreferencesTab'
+import { SystemConnectionStatus } from '../../components/system/SystemConnectionStatus'
 import { useWorkspace } from '../../context/workspace-context'
 import { cn } from '../../utils/cn'
 
@@ -110,7 +111,10 @@ export function WorkspaceSettingsPage() {
         <section className="lg:col-span-9 min-w-0">
           {activeTab === 'general' && <GeneralSettingsTab />}
           {activeTab === 'workspace' && (
-            <WorkspaceDetailsTab key={activeWorkspace.id} />
+            <div className="space-y-5">
+              <WorkspaceDetailsTab key={activeWorkspace.id} />
+              <SystemConnectionStatus />
+            </div>
           )}
           {activeTab === 'team' && <TeamMembersTab />}
           {activeTab === 'preferences' && <PreferencesTab />}

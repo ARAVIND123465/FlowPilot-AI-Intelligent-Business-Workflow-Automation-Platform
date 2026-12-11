@@ -1,1 +1,1 @@
-"""AIPAW Backend application package."""
+"""FlowPilot AI Backend application package."""

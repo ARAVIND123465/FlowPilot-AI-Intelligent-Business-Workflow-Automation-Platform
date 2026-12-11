@@ -17,7 +17,7 @@ interface LoginFormErrors {
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 /**
- * AIPAW enterprise SaaS login page with frontend-only validation,
+ * FlowPilot AI enterprise SaaS login page with frontend-only validation,
  * show/hide password toggle, Remember Me, Forgot Password modal,
  * Sign In button, and Create Account navigation link.
  */
@@ -70,7 +70,7 @@ export function LoginPage() {
     window.setTimeout(() => {
       setIsSubmitting(false)
 
-      if (email.trim().toLowerCase() === 'error@aipaw.io') {
+      if (email.trim().toLowerCase() === 'error@flowpilot.ai') {
         setAuthError(
           'Invalid email or password. Please verify your workspace credentials and try again.',
         )
@@ -219,7 +219,7 @@ export function LoginPage() {
       </Card>
 
       <p className="mt-6 text-center text-sm text-slate-600">
-        Don&apos;t have an AIPAW workspace?{' '}
+        Don&apos;t have a FlowPilot AI workspace?{' '}
         <Link
           to="/register"
           className="font-semibold text-navy-900 underline decoration-brand-300 underline-offset-4 hover:text-brand-600 transition-colors"
@@ -260,7 +260,7 @@ export function LoginPage() {
       >
         {resetSuccess ? (
           <Alert variant="success" title="Reset instructions prepared">
-            If an AIPAW workspace exists for <strong>{resetEmail}</strong>, recovery
+            If a FlowPilot AI workspace exists for <strong>{resetEmail}</strong>, recovery
             instructions will be sent shortly.
           </Alert>
         ) : (

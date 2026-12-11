@@ -10,7 +10,7 @@ const CURRENT_YEAR = new Date().getFullYear()
 
 /**
  * Clean white enterprise authentication layout featuring dark navy typography,
- * prominent AIPAW branding & tagline, and responsive centered spacing.
+ * prominent FlowPilot AI branding & tagline, and responsive centered spacing.
  */
 export function AuthLayout({ children }: AuthLayoutProps) {
   return (
@@ -38,8 +38,8 @@ export function AuthLayout({ children }: AuthLayoutProps) {
 
       {/* Clean Minimal Footer */}
       <footer className="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-2 border-t border-slate-100 pt-5 text-xs text-slate-500 sm:flex-row">
-        <span>© {CURRENT_YEAR} AIPAW Inc. All rights reserved.</span>
-        <span>Intelligent Automation for Modern Businesses.</span>
+        <span>© {CURRENT_YEAR} FlowPilot AI Inc. All rights reserved.</span>
+        <span>Intelligent Business Workflow Automation Platform.</span>
       </footer>
     </div>
   )
