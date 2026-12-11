@@ -5,6 +5,17 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
+from app.api.routes.agent import router as agent_router
+from app.api.routes.ai import router as ai_router
+from app.api.routes.conversations import router as conversations_router
+from app.api.routes.intent import router as intent_router
+from app.api.routes.langchain import router as langchain_router
+from app.api.routes.llm import router as llm_router
+from app.api.routes.rag import knowledge_bases_router, rag_router
+from app.api.routes.structured import router as structured_router
+from app.api.routes.tool_calling import router as tool_calling_router
+from app.api.routes.tools import router as tools_router
+from app.api.routes.workflow_planner import router as workflow_planner_router
 from app.core.config import get_settings
 from app.db.session import get_db
 
@@ -26,6 +37,19 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(llm_router, prefix="/api/v1")
+app.include_router(ai_router, prefix="/api/v1")
+app.include_router(structured_router, prefix="/api/v1")
+app.include_router(intent_router, prefix="/api/v1")
+app.include_router(tools_router, prefix="/api/v1")
+app.include_router(tool_calling_router, prefix="/api/v1")
+app.include_router(langchain_router, prefix="/api/v1")
+app.include_router(agent_router, prefix="/api/v1")
+app.include_router(workflow_planner_router, prefix="/api/v1")
+app.include_router(conversations_router, prefix="/api/v1")
+app.include_router(knowledge_bases_router, prefix="/api/v1")
+app.include_router(rag_router, prefix="/api/v1")
 
 
 @app.get("/", tags=["System"])

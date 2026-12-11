@@ -6,3 +6,14 @@ sqlalchemy
 alembic
 psycopg[binary]
 python-multipart
+google-genai
+langchain
+langchain-core
+langchain-google-genai
+langgraph
+langgraph-checkpoint-postgres
+pgvector
+pypdf
+python-docx
+openpyxl
+langchain-text-splitters

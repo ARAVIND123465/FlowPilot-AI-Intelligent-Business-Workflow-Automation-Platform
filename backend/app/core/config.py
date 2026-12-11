@@ -26,6 +26,47 @@ class Settings(BaseSettings):
     DB_MAX_OVERFLOW: int = 10
     DB_ECHO: bool = False
 
+    # LLM configuration (loaded from environment / .env; never hardcode keys)
+    LLM_PROVIDER: str = "gemini"
+    GEMINI_API_KEY: str | None = None
+    LLM_MODEL: str = "gemini-2.5-flash"
+    LLM_TEMPERATURE: float = 0.2
+    LLM_MAX_OUTPUT_TOKENS: int = 1024
+    LLM_TIMEOUT_SECONDS: float = 30.0
+    MAX_TOOL_CALL_ROUNDS: int = 3
+    MAX_TOOL_CALLS_PER_REQUEST: int = 5
+    AGENT_MAX_ITERATIONS: int = 5
+    AGENT_MAX_TOOL_CALLS: int = 5
+    AGENT_MAX_LLM_CALLS: int = 8
+    AGENT_TIMEOUT_SECONDS: float = 90.0
+    AGENT_RECURSION_LIMIT: int = 25
+
+    # Workflow Planning Engine Limits (Task 9)
+    WORKFLOW_MAX_STEPS: int = 25
+    WORKFLOW_MAX_DEPENDENCIES: int = 100
+    WORKFLOW_MAX_CONDITIONS: int = 20
+    WORKFLOW_MAX_PARALLEL_GROUP_SIZE: int = 5
+    WORKFLOW_PLANNING_TIMEOUT_SECONDS: float = 60.0
+
+    # Agent Memory & Context Limits (Task 10)
+    MEMORY_MAX_MESSAGES: int = 20
+    MEMORY_MAX_CONTEXT_TOKENS: int = 6000
+    MEMORY_SUMMARIZATION_THRESHOLD: int = 15
+    MEMORY_CHECKPOINTER_BACKEND: str = "memory"
+
+    # Retrieval-Augmented Generation Limits (Task 11)
+    RAG_EMBEDDING_PROVIDER: str = "gemini"
+    RAG_EMBEDDING_MODEL: str = "gemini-embedding-001"
+    RAG_EMBEDDING_DIMENSION: int = 768
+    RAG_CHUNK_SIZE: int = 800
+    RAG_CHUNK_OVERLAP: int = 120
+    RAG_CHUNK_UNIT: str = "characters"
+    RAG_TOP_K: int = 5
+    RAG_SIMILARITY_THRESHOLD: float = 0.35
+    RAG_MAX_FILE_SIZE_BYTES: int = 10485760
+    RAG_MAX_CONTEXT_TOKENS: int = 3000
+    RAG_ENABLE_HYBRID_DEFAULT: bool = True
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",

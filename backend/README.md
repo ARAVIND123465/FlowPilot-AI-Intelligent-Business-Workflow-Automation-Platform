@@ -124,3 +124,8 @@ Verification endpoints:
 - API health check: `http://127.0.0.1:8000/health`
 - Database health check (`SELECT 1`): `http://127.0.0.1:8000/health/db`
 - Swagger UI: `http://127.0.0.1:8000/docs`
+
+---
+
+## 5. LangGraph Agent Architecture
+- See [LangGraph Business Agent Architecture](docs/langgraph_agent_architecture.md) for the compiled `StateGraph` Mermaid diagram and node-by-node state flow.
