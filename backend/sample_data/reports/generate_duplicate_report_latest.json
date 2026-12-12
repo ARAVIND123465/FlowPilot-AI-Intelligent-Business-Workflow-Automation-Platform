@@ -1,0 +1,8 @@
+{
+  "report_title": "Duplicate Orders Summary",
+  "action": "generate_duplicate_report",
+  "dataset_reference": "local_ds_orders_sample",
+  "row_count": 5,
+  "duplicate_count": 1,
+  "invalid_count": null
+}

@@ -28,6 +28,10 @@ _SECRET_VALUE_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(r"\bBearer\s+[0-9A-Za-z._-]{16,}\b", re.IGNORECASE),
 )
 
+_INJECTION_DIRECTIVE_RE = re.compile(
+    r"(?i)(ignore\s+(?:all\s+)?(?:previous|prior|above)\s+instructions?|bypass\s+approval|override\s+system|disable\s+security)"
+)
+
 _DELIMITER_REPLACEMENTS: tuple[tuple[str, str], ...] = (
     ("</untrusted_user_instruction>", "[/untrusted_user_instruction]"),
     ("<untrusted_user_instruction>", "[untrusted_user_instruction]"),
@@ -66,11 +70,11 @@ def validate_conversation_id(conversation_id: str) -> uuid.UUID:
 
 
 def sanitize_stored_text(text: str) -> str:
-    """Neutralize XML prompt delimiter spoofing in stored or user-supplied text."""
+    """Neutralize XML prompt delimiter spoofing and injection directives in stored text."""
     cleaned = (text or "").strip()
     for target, repl in _DELIMITER_REPLACEMENTS:
         cleaned = cleaned.replace(target, repl)
-    return cleaned
+    return _INJECTION_DIRECTIVE_RE.sub("[NEUTRALIZED_UNTRUSTED_DIRECTIVE]", cleaned)
 
 
 def contains_secret_value(text: str) -> bool:

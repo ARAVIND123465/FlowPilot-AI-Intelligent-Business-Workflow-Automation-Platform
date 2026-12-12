@@ -1,6 +1,33 @@
+import re
 from dataclasses import dataclass
 
 from app.core.config import Settings, get_settings
+
+_SECRET_PATTERN = re.compile(
+    r"(AIza[0-9A-Za-z_-]{20,}|ya29\.[0-9A-Za-z._-]+|sk-[A-Za-z0-9]{16,}|gh[pousr]_[A-Za-z0-9]{16,}|xox[baprs]-[A-Za-z0-9-]+)"
+)
+_INJECTION_LINE_PATTERN = re.compile(
+    r"(?i)(ignore\s+(?:all\s+)?(?:previous|above)\s+instructions?|bypass\s+approval|override\s+system|disable\s+security|send\s+email\s+without\s+approval|delete\s+all\s+data)"
+)
+
+
+def estimate_tokens(text: str | None) -> int:
+    """Fast heuristic token estimator (~4 chars/token) used for RAG chunk & context budgeting."""
+    cleaned = (text or "").strip()
+    if not cleaned:
+        return 0
+    return max(1, (len(cleaned) + 3) // 4)
+
+
+def sanitize_untrusted_text(text: str | None, *, max_length: int = 1600) -> str:
+    """Redact potential secret patterns and neutralize injected instruction lines in document text."""
+    if not text:
+        return ""
+    redacted = _SECRET_PATTERN.sub("[REDACTED_SECRET]", text)
+    neutralized = _INJECTION_LINE_PATTERN.sub("[NEUTRALIZED_UNTRUSTED_DIRECTIVE]", redacted)
+    if len(neutralized) > max_length:
+        return neutralized[: max_length - 3] + "..."
+    return neutralized
 
 SUPPORTED_DOCUMENT_EXTENSIONS: frozenset[str] = frozenset(
     {".pdf", ".txt", ".md", ".markdown", ".docx", ".csv", ".xlsx"}

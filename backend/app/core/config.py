@@ -67,6 +67,24 @@ class Settings(BaseSettings):
     RAG_MAX_CONTEXT_TOKENS: int = 3000
     RAG_ENABLE_HYBRID_DEFAULT: bool = True
 
+    # Workflow Execution Engine & Background Worker Limits (Task 12)
+    WORKFLOW_MAX_RETRIES: int = 3
+    WORKFLOW_STEP_TIMEOUT_SECONDS: float = 60.0
+    WORKFLOW_EXECUTION_TIMEOUT_SECONDS: float = 300.0
+    WORKFLOW_MAX_CONCURRENCY: int = 5
+    WORKFLOW_EXECUTION_MODE: str = "local"
+    EXTERNAL_EXECUTION_ENABLED: bool = False
+    CELERY_BROKER_URL: str = "redis://localhost:6379/0"
+    CELERY_RESULT_BACKEND: str = "redis://localhost:6379/1"
+    LOCAL_EXECUTION_SANDBOX_DIR: str = "sample_data"
+
+    # AI Evaluation, Observability & Cost Limits (Task 13)
+    OBSERVABILITY_LOG_LEVEL: str = "INFO"
+    OBSERVABILITY_RETENTION_DAYS: int = 30
+    EXTERNAL_TRACING_ENABLED: bool = False
+    EVALUATION_MAX_CASES_PER_LIVE_RUN: int = 15
+    PRICING_EFFECTIVE_DATE: str = "2026-12-01"
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",

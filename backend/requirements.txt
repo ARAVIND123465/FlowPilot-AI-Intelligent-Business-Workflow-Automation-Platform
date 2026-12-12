@@ -17,3 +17,5 @@ pypdf
 python-docx
 openpyxl
 langchain-text-splitters
+redis
+celery

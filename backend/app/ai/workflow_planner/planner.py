@@ -323,11 +323,17 @@ class WorkflowPlanner:
                 expected_outputs = {
                     f.name: f.param_type.value for f in action_def.output_schema.fields
                 }
+                retry_pol = RetryPolicy(
+                    supports_retry=action_def.supports_retry,
+                    max_attempts=3 if action_def.supports_retry else 1,
+                    backoff_seconds=2 if action_def.supports_retry else 0,
+                )
                 impl_status = tool_def.implementation_status.value
             except Exception:
                 valid_steps = False
                 app_pol = self._approval_planner.evaluate_step_policy(t.tool.value, t.action.value)
                 expected_outputs = {}
+                retry_pol = RetryPolicy()
                 impl_status = "planned"
 
             steps.append(
@@ -343,6 +349,7 @@ class WorkflowPlanner:
                     condition=t.condition,
                     risk_level=app_pol.risk_level,
                     approval_requirement=app_pol,
+                    retry_policy=retry_pol,
                     implementation_status=impl_status,
                 )
             )

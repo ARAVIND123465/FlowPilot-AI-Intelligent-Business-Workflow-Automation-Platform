@@ -6,7 +6,6 @@ from langchain_core.messages import HumanMessage, SystemMessage
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.ai.base import LLMError
-from app.ai.langchain_engine.callbacks import extract_token_usage
 from app.ai.langchain_engine.model_factory import LangChainModelFactory
 from app.ai.rag.citation_builder import CitationBuilder, VerifiedCitation
 from app.ai.rag.config import RAGConfig
@@ -208,10 +207,15 @@ class RAGService:
             if isinstance(raw_res, dict) and "parsed" in raw_res:
                 parsed_obj: _GroundedLLMOutput | None = raw_res.get("parsed")
                 raw_msg = raw_res.get("raw")
-                usage = extract_token_usage(raw_msg) if raw_msg is not None else {}
-                input_tok = usage.get("input_tokens")
-                output_tok = usage.get("output_tokens")
-                total_tok = usage.get("total_tokens")
+                usage_meta = getattr(raw_msg, "usage_metadata", None) if raw_msg is not None else None
+                if isinstance(usage_meta, dict):
+                    input_tok = usage_meta.get("input_tokens")
+                    output_tok = usage_meta.get("output_tokens")
+                    total_tok = usage_meta.get("total_tokens")
+                elif usage_meta is not None:
+                    input_tok = getattr(usage_meta, "input_tokens", None)
+                    output_tok = getattr(usage_meta, "output_tokens", None)
+                    total_tok = getattr(usage_meta, "total_tokens", None)
                 if parsed_obj is None:
                     raise LLMError("STRUCTURED_PARSE_ERROR", "Grounded output parsing returned None.", 502)
             elif isinstance(raw_res, _GroundedLLMOutput):

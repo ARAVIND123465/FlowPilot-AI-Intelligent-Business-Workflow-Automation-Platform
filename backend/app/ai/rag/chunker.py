@@ -3,8 +3,7 @@ from typing import Any
 
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-from app.ai.memory.summarizer import estimate_tokens
-from app.ai.rag.config import RAGConfig
+from app.ai.rag.config import RAGConfig, estimate_tokens
 from app.ai.rag.text_extractor import ExtractedSegment
 
 

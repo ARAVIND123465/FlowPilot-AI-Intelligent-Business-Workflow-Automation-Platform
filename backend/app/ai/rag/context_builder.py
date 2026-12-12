@@ -1,8 +1,6 @@
 from dataclasses import dataclass
 
-from app.ai.memory.policies import redact_secret_text, sanitize_stored_text
-from app.ai.memory.summarizer import estimate_tokens
-from app.ai.rag.config import RAGConfig
+from app.ai.rag.config import RAGConfig, estimate_tokens, sanitize_untrusted_text
 from app.ai.rag.retriever import RetrievedChunk
 
 
@@ -46,7 +44,7 @@ class RAGContextBuilder:
         used_tokens = estimate_tokens(self.SYSTEM_GROUNDING_RULES) + estimate_tokens(question)
         conv_note = ""
         if conversation_context:
-            clean_conv = sanitize_stored_text(redact_secret_text(conversation_context), max_length=600)
+            clean_conv = sanitize_untrusted_text(conversation_context, max_length=600)
             conv_note = f"<conversation_context>{clean_conv}</conversation_context>\n"
             used_tokens += estimate_tokens(conv_note)
 
@@ -55,7 +53,7 @@ class RAGContextBuilder:
         truncated = False
 
         for idx, chunk in enumerate(chunks, start=1):
-            clean_content = sanitize_stored_text(redact_secret_text(chunk.content), max_length=1600)
+            clean_content = sanitize_untrusted_text(chunk.content, max_length=1600)
             loc_parts = [f'source_id="{chunk.chunk_id}"', f'title="{chunk.document_title}"', f'file="{chunk.filename}"']
             if chunk.page_number is not None:
                 loc_parts.append(f'page="{chunk.page_number}"')

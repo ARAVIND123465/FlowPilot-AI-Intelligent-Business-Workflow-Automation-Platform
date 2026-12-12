@@ -1,0 +1,6 @@
+order_id,customer_name,customer_email,product_name,quantity,unit_price,order_date
+ORD-1001,Alice Johnson,alice.johnson@example.com,Workflow Automation Pro,2,499.00,2026-12-01
+ORD-1002,Bob Smith,bob.smith@example.com,Enterprise Data Sync,1,1200.00,2026-12-02
+ORD-1002,Bob Smith,bob.smith@example.com,Enterprise Data Sync,1,1200.00,2026-12-02
+ORD-1003,Carol Lee,invalid-email-format,Analytics Add-on,3,150.00,2026-12-03
+ORD-1004,David Kim,david.kim@example.com,AI Router Pack,1,899.00,2026-12-04
